@@ -443,11 +443,11 @@ class SupportChatController{
 
             if ($clientStmt->rowCount() > 0){
                 $clientRow = $clientStmt->fetch(PDO::FETCH_ASSOC);
-                $email = $clientRow['email'];
-                $name = $clientRow['firstname'] . " " . $clientRow['lastname'];
-            }
+                $clientEmail = $clientRow['email'];
+                $clientName = $clientRow['firstname'] . " " . $clientRow['lastname'];
 
-            $this->sendChatEmail($message, $email, $name);
+                $this->sendChatEmail($message, $clientEmail, $clientName);
+            }
         }
 
 
