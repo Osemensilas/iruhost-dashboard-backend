@@ -436,6 +436,8 @@ class SupportChatController{
                 'message' => 'no message found'
             ]);
             return;
+        }else{
+            $this->sendChatEmail($message, $email, $name);
         }
 
 
@@ -699,4 +701,85 @@ class SupportChatController{
             ]);
         }
     }
+    
+    
+private function sendChatEmail($message, $email, $name)
+    {
+        $mail = new PHPMailer(true);
+
+        try {
+            $mail->isSMTP();
+            $mail->Host = $this->smtpHost;
+            $mail->SMTPAuth = true;
+            $mail->Username = $this->smtpUsername;
+            $mail->Password = $this->smtpPassword;
+            $mail->SMTPSecure = $this->smtpEncryption;
+            $mail->Port = $this->smtpPort;
+
+            $mail->setFrom('noreply@iruhost.com', 'IruHost');
+            $mail->addAddress($email, $name);
+
+            $safeName = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
+
+            // Preserve message line breaks while escaping HTML
+            $safeMessage = nl2br(
+                htmlspecialchars($message, ENT_QUOTES, 'UTF-8')
+            );
+
+            $mail->isHTML(true);
+            $mail->Subject = "New Reply to Your Support Ticket - IruHost";
+
+            $mail->Body = "
+                <div style='font-family:Arial,sans-serif;background:#f6f8fb;padding:30px;'>
+                    <div style='max-width:600px;margin:auto;background:#fff;border-radius:8px;padding:30px;'>
+
+                        <h2 style='color:#222;'>IruHost Support</h2>
+
+                        <p style='color:#333;'>Hello {$safeName},</p>
+
+                        <p style='color:#333;line-height:1.7;'>
+                            Our support team has replied to your support ticket.
+                        </p>
+
+                        <div style='background:#f6f8fb;padding:20px;border-radius:6px;color:#333;line-height:1.7;'>
+                            {$safeMessage}
+                        </div>
+
+                        <p style='color:#333;'>
+                            Please log in to your IruHost account to view and continue your conversation.
+                        </p>
+
+                        <p style='margin-top:30px;color:#777;font-size:13px;'>
+                            Thank you for choosing IruHost.<br>
+                            Need help? Contact us at
+                            <a href='mailto:support@iruhost.com'>support@iruhost.com</a>.
+                        </p>
+
+                        <div style='text-align:center;margin-top:20px;'>
+                            <img src='https://iruhost.com/logo.png'
+                                alt='IruHost'
+                                style='width:60px;height:60px;object-fit:contain;'>
+                        </div>
+
+                    </div>
+                </div>
+            ";
+
+            $mail->AltBody =
+                "Hello {$name},\n\n" .
+                "Our support team has replied to your support ticket.\n\n" .
+                "{$message}\n\n" .
+                "Please log in to your IruHost account to continue your conversation.\n\n" .
+                "Thank you for choosing IruHost.";
+
+            $mail->send();
+
+            return true;
+
+        } catch (Exception $e) {
+            error_log("IruHost SMTP Error: " . $mail->ErrorInfo);
+            return false;
+        }
+    }
+
 }
