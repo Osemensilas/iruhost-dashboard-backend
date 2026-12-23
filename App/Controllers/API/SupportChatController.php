@@ -437,6 +437,16 @@ class SupportChatController{
             ]);
             return;
         }else{
+
+            $clientStmt = $this->pdo->prepare("SELECT * FROM `users` WHERE user_id = ?");
+            $clientStmt->execute([$userId]);
+
+            if ($clientStmt->rowCount() > 0){
+                $clientRow = $clientStmt->fetch(PDO::FETCH_ASSOC);
+                $email = $clientRow['email'];
+                $name = $clientRow['firstname'] . " " . $clientRow['lastname'];
+            }
+
             $this->sendChatEmail($message, $email, $name);
         }
 
@@ -466,7 +476,7 @@ class SupportChatController{
         $checkStmt->execute([$ticketId, 'not opened']);
 
         if ($checkStmt->rowCount() < 1){
-            json_encode([
+            echo json_encode([
                 'status' => 'no new message'
             ]);
             return;
@@ -515,7 +525,7 @@ class SupportChatController{
         }
 
         echo json_encode([
-            'status' => 'status',
+            'status' => 'success',
             'message' => 'status updated successfully'
         ]);
     }
