@@ -7,6 +7,7 @@ use App\Controllers\API\MigrationController;
 use App\Controllers\API\PlansController;
 use App\Controllers\API\SessionController;
 use App\Controllers\API\SupportChatController;
+use App\Controllers\API\ProductsController;
 
 /*Migrations Route*/
 $router->get('/api/run-migrations', [MigrationController::class, 'UpdateMigrations']);
@@ -51,3 +52,6 @@ $router->post('/api/reply-user-comments', [SupportChatController::class, 'ReplyU
 /*Plans Route*/
 $router->post('/api/add-hosting-plan', [PlansController::class, 'AddHostingPlan']);
 $router->get('/api/fetch-hosting-plans', [PlansController::class, 'FetchHostingPlans']);
+
+/*Product Route*/
+$router->get('/api/fetch-clents-mails', [ProductsController::class, 'FetchHostingPlans']);
