@@ -207,7 +207,7 @@ class ProductsController{
         ) {
             echo json_encode([
                 'status' => 'error',
-                'message' => 'cPanel rejected mailbox creation',
+                'message' => 'Unable to create email account',
                 'uapi_response' => $uapiResult,
                 'full_response' => $result
             ]);
@@ -217,7 +217,7 @@ class ProductsController{
         $emailId = uniqid('email_', true);
 
         $createMailDatabase = $this->pdo->prepare("INSERT INTO `iruap_professional_mails` (`user_id`, `product_id`, `email_id`, `mailbox`, `domain`, `password`) VALUES (?, ?, ?, ?, ?, ?)");
-        $createMailDatabase->execute([$this->userId, $productId, $emailId, $mailbox, $domain, $password]);
+        $createMailDatabase->execute([$product['user_id'], $productId, $emailId, $mailbox, $domain, $password]);
 
         if ($createMailDatabase->rowCount() === 0) {
             echo json_encode([
