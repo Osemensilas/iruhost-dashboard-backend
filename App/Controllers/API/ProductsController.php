@@ -105,10 +105,23 @@ class ProductsController{
             return;
         }
 
+        $hosting = $this->pdo->prepare("SELECT * FROM hosting WHERE user_id = ? AND product_id = ?");
+        $hosting->execute([$this->userId, $productId]);
+        $hostingDetails = $hosting->fetch();
+
+        if (!$hostingDetails) {
+            echo json_encode([
+                'status' => 'error',
+                'message' => 'Product not found or does not belong to the user'
+            ]);
+            return;
+        }
+
         echo json_encode([
             'status' => "success",
             'data' => $data,
-            'mails' => count($planMails)
+            'mails' => count($planMails),
+            'details' => $hostingDetails
         ]);
     }
 }
