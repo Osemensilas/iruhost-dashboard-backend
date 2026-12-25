@@ -119,14 +119,6 @@ class ProductsController{
 
         $username = $hostingDetails['username']; 
 
-        // echo json_encode([
-        //     'status' => "success",
-        //     'hostname' => $this->whmHostname,
-        //     'whmUsername' => $this->whmUsername,
-        //     'whmToken' => $this->whmApiToken,
-        //     'username' => $username,
-        // ]);
-
         $url = "https://{$this->whmHostname}:2087/json-api/cpanel";
 
         $data = [
@@ -196,11 +188,14 @@ class ProductsController{
             echo json_encode([
                 'status' => 'error',
                 'message' => 'WHM HTTP request failed',
-                'http_code' => $httpCode
+                'http_code' => $httpCode,
+                'curl_error' => curl_error($ch),
+                'response' => $response
             ]);
+            curl_close($ch);
             return;
         }
-
+        
         /*
         * Check the cPanel UAPI response
         */
