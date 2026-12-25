@@ -195,7 +195,7 @@ class ProductsController{
             curl_close($ch);
             return;
         }
-        
+
         /*
         * Check the cPanel UAPI response
         */
@@ -207,8 +207,9 @@ class ProductsController{
         ) {
             echo json_encode([
                 'status' => 'error',
-                'message' => $uapiResult['errors'][0] ??
-                            'Unable to create email account'
+                'message' => 'cPanel rejected mailbox creation',
+                'uapi_response' => $uapiResult,
+                'full_response' => $result
             ]);
             return;
         }
