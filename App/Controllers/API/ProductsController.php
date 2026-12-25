@@ -119,6 +119,14 @@ class ProductsController{
 
         $username = $hostingDetails['username']; 
 
+        echo json_encode([
+            'status' => "success",
+            'hostname' => $this->whmHostname,
+            'whmUsername' => $this->whmUsername,
+            'whmToken' => $this->whmApiToken,
+            'username' => $username,
+        ]);
+
         $url = "https://{$this->whmHostname}:2087/json-api/cpanel";
 
         $data = [
