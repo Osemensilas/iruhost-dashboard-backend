@@ -30,5 +30,10 @@ class ProductsController{
             echo json_encode(['status' => 'error', 'message' => 'Invalid request method']);
             return;
         }
+
+        echo json_encode([
+            'status' => 'success',
+            'message' => 'Mails retrieved successfully'
+        ]);
     }
 }
