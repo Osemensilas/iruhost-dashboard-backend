@@ -55,5 +55,18 @@ class ProductsController{
             echo json_encode(['status' => 'error', 'message' => 'Invalid request method']);
             return;
         }
+
+        $data = json_decode(file_get_contents("php://input"), true);
+
+        $mailbox  = trim($data['mailbox'] ?? '');
+        $domain    = trim($data['domain'] ?? '');
+        $password  = $data['password'] ?? '';
+        $productId = $data['id'] ?? '';
+        $quota    = $data['quota'] ?? 1024;
+
+        echo json_encode([
+            'status' => "success",
+            'data' => $data
+        ]);
     }
 }
