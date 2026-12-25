@@ -14,11 +14,14 @@ class ProductsController{
     protected $whmUsername;
     protected $whmApiToken;
     protected $whmHostname;
+    protected $adminId;
 
     public function __construct() {
         $dotenv = Dotenv::createImmutable(__DIR__ . '/../../../');
         $dotenv->load();
         $this->pdo = DB::connection();
+
+        $this->adminId = $_SESSION['admin']['user_id'];
 
         $this->whmUsername = $_ENV['WHM_USERNAME'] ?? null;
         $this->whmApiToken = $_ENV['WHM_API_TOKEN'] ?? null;
@@ -31,9 +34,19 @@ class ProductsController{
             return;
         }
 
+        if (!isset($_SESSION['admin'])){
+            echo json_encode(['status' => 'error', 'message' => 'You do not have permission']);
+            return;
+        }
+
+        $getMails = $this->pdo->prepare("SELECT * FROM products WHERE product_name = ?");
+        $getMails->execute(["email"]);
+        $mails = $getMails->fetchAll();
+
         echo json_encode([
             'status' => 'success',
-            'message' => 'Mails retrieved successfully'
+            'message' => 'Mails retrieved successfully',
+            'mails' => $mails
         ]);
     }
 }
