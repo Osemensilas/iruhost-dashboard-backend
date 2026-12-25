@@ -319,7 +319,7 @@ class ProductsController{
             return;
         }
 
-        $getMail = $this->pdo->prepare("SELECT * FROM hosting WHERE AND product_id = ?");
+        $getMail = $this->pdo->prepare("SELECT * FROM hosting WHERE product_id = ?");
         $getMail->execute([$productId]);
         $mail = $getMail->fetch();
 
