@@ -55,3 +55,4 @@ $router->get('/api/fetch-hosting-plans', [PlansController::class, 'FetchHostingP
 
 /*Product Route*/
 $router->get('/api/fetch-clents-mails', [ProductsController::class, 'GetClientsEmails']);
+$router->post('/api/create-mailbox', [ProductsController::class, 'CreateMailbox']);
