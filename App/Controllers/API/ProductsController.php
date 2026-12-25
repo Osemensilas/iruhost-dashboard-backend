@@ -39,7 +39,7 @@ class ProductsController{
             return;
         }
 
-        $getMails = $this->pdo->prepare("SELECT * FROM products WHERE product_name = ?");
+        $getMails = $this->pdo->prepare("SELECT * FROM products WHERE product = ?");
         $getMails->execute(["email"]);
         $mails = $getMails->fetchAll();
 
