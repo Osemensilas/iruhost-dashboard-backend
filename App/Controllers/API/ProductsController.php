@@ -108,7 +108,7 @@ class ProductsController{
         echo json_encode([
             'status' => "success",
             'data' => $data,
-            'mails' => counct($planMails)
+            'mails' => count($planMails)
         ]);
     }
 }
