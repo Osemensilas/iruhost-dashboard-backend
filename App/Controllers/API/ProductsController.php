@@ -64,9 +64,51 @@ class ProductsController{
         $productId = $data['id'] ?? '';
         $quota    = $data['quota'] ?? 1024;
 
+        $email = $this->pdo->prepare("SELECT * FROM products WHERE product_id = ?");
+        $email->execute([$productId]);
+        $product = $email->fetch();
+
+        if ($product['product'] !== 'email') {
+            echo json_encode([
+                'status' => 'error',
+                'message' => 'Invalid product type'
+            ]);
+            return;
+        }
+
+        $emails = $this->pdo->prepare("SELECT * FROM iruap_professional_mails WHERE product_id = ?");
+        $emails->execute([$productId]);
+
+        $planMails = $emails->fetchAll(PDO::FETCH_ASSOC);
+
+        if ($product['product_name'] === "email_basic" && count($planMails) > 1) {
+            echo json_encode([
+                'status' => 'error',
+                'message' => 'You have reached the maximum number of email accounts for this product.'
+            ]);
+            return;
+        } 
+
+        if ($product['product_name'] === "email_professional" && count($planMails) > 5) {
+            echo json_encode([
+                'status' => 'error',
+                'message' => 'You have reached the maximum number of email accounts for this product.'
+            ]);
+            return;
+        }
+        
+        if ($product['product_name'] === "email_premium" && count($planMails) > 10) {
+            echo json_encode([
+                'status' => 'error',
+                'message' => 'You have reached the maximum number of email accounts for this product.'
+            ]);
+            return;
+        }
+
         echo json_encode([
             'status' => "success",
-            'data' => $data
+            'data' => $data,
+            'mails' => counct($planMails)
         ]);
     }
 }
