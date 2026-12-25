@@ -105,8 +105,8 @@ class ProductsController{
             return;
         }
 
-        $hosting = $this->pdo->prepare("SELECT * FROM hosting WHERE user_id = ? AND product_id = ?");
-        $hosting->execute([$this->userId, $productId]);
+        $hosting = $this->pdo->prepare("SELECT * FROM hosting WHERE product_id = ?");
+        $hosting->execute([$productId]);
         $hostingDetails = $hosting->fetch();
 
         if (!$hostingDetails) {
