@@ -56,5 +56,5 @@ $router->get('/api/fetch-hosting-plans', [PlansController::class, 'FetchHostingP
 /*Product Route*/
 $router->get('/api/fetch-clents-mails', [ProductsController::class, 'GetClientsEmails']);
 $router->post('/api/create-mailbox', [ProductsController::class, 'CreateMailbox']);
-$router->post('/api/fetch-mailbox', [ProductsController::class, 'FetchEmailAccount']);
-$router->post('/api/delete-mailbox', [ProductsController::class, 'DeleteEmailAccount']);
+$router->get('/api/fetch-mailbox', [ProductsController::class, 'FetchEmailAccount']);
+$router->get('/api/delete-mailbox', [ProductsController::class, 'DeleteEmailAccount']);
