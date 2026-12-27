@@ -580,20 +580,25 @@ class ProductsController{
 
         $ticketId = $data['ticket_id'];
 
-        $stmtUpdate = $this->pdo->prepare("UPDATE `support` SET `status`= ? WHERE ticket_id = ?");
-        $result = $stmtUpdate->execute(['resolved', $ticketId]);
-
-        if (!$result){
-            echo json_encode([
-                'status' => 'error',
-                'message' => 'status could not be updated'
-            ]);
-            return;
-        }
-
         echo json_encode([
-            'status' => 'status',
-            'message' => 'status updated successfully'
+            'status' => 'success',
+            'data' => $data
         ]);
+
+        // $stmtUpdate = $this->pdo->prepare("UPDATE `support` SET `status`= ? WHERE ticket_id = ?");
+        // $result = $stmtUpdate->execute(['resolved', $ticketId]);
+
+        // if (!$result){
+        //     echo json_encode([
+        //         'status' => 'error',
+        //         'message' => 'status could not be updated'
+        //     ]);
+        //     return;
+        // }
+
+        // echo json_encode([
+        //     'status' => 'status',
+        //     'message' => 'status updated successfully'
+        // ]);
     }
 }
