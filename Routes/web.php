@@ -58,3 +58,4 @@ $router->get('/api/fetch-clents-mails', [ProductsController::class, 'GetClientsE
 $router->post('/api/create-mailbox', [ProductsController::class, 'CreateMailbox']);
 $router->get('/api/fetch-mailbox', [ProductsController::class, 'FetchEmailAccount']);
 $router->post('/api/delete-mailbox', [ProductsController::class, 'DeleteEmailAccount']);
+$router->post('/api/close-support-chats', [ProductsController::class, 'CloseSupportChat']);

@@ -564,4 +564,36 @@ class ProductsController{
             ]
         ];
     }
+
+    public function CloseSupportChat(){
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            echo json_encode(['status' => 'error', 'message' => 'Invalid request method']);
+            return;
+        }
+
+        if (!isset($_SESSION['admin'])){
+            echo json_encode(['status' => 'error', 'message' => 'You do not have permission']);
+            return;
+        }
+
+        $data = json_decode(file_get_contents("php://input"), true);
+
+        $ticketId = $data['ticket_id'];
+
+        $stmtUpdate = $this->pdo->prepare("UPDATE `support` SET `status`= ? WHERE ticket_id = ?");
+        $result = $stmtUpdate->execute(['resolved', $ticketId]);
+
+        if (!$result){
+            echo json_encode([
+                'status' => 'error',
+                'message' => 'status could not be updated'
+            ]);
+            return;
+        }
+
+        echo json_encode([
+            'status' => 'status',
+            'message' => 'status updated successfully'
+        ]);
+    }
 }
