@@ -580,11 +580,6 @@ class ProductsController{
 
         $ticketId = $data['ticket_id'];
 
-        echo json_encode([
-            'status' => 'success',
-            'data' => $data
-        ]);
-
         $stmtUpdate = $this->pdo->prepare("UPDATE `support` SET `status`= ? WHERE ticket_id = ?");
         $result = $stmtUpdate->execute(['resolved', $ticketId]);
 
